@@ -273,6 +273,136 @@
           </div>
         </div>
       </div>
+          <!-- AUDITORÍA ESTADÍSTICA SATELITAL: MÉTODO DELTA (ECOSTRESS) & SARIMA (MERRA-2) -->
+      <div class="grid-2" style="margin-top: 1.25rem;">
+        
+        <!-- TABLA 1: VALIDACIÓN MÉTODO DELTA (ECOSTRESS) -->
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Validación Estadística Método Delta (ECOSTRESS)</h3>
+              <p>Calibración espacial térmica frente a Planicie (Test de Wilcoxon)</p>
+            </div>
+            <span class="badge-verde">p &lt; 0.001</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Piso</th>
+                  <th>Delta Train</th>
+                  <th>p-valor</th>
+                  <th style="text-align: right;">Mejora RMSE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;">LST Diurno (°C)</td>
+                  <td>Rivera</td>
+                  <td style="font-family:monospace;">+1.46 °C</td>
+                  <td style="font-family:monospace;">0.0002</td>
+                  <td style="text-align: right;"><span class="badge-verde">+2.3%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">LST Nocturno (°C)</td>
+                  <td>Rivera</td>
+                  <td style="font-family:monospace;">-0.91 °C</td>
+                  <td style="font-family:monospace;">0.0000</td>
+                  <td style="text-align: right;"><span class="badge-verde">+2.9%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">LST Diurno (°C)</td>
+                  <td>Puna</td>
+                  <td style="font-family:monospace;">+2.82 °C</td>
+                  <td style="font-family:monospace;">0.0000</td>
+                  <td style="text-align: right;"><span class="badge-verde">+9.5%</span></td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">LST Nocturno (°C)</td>
+                  <td>Puna</td>
+                  <td style="font-family:monospace;">-1.52 °C</td>
+                  <td style="font-family:monospace;">0.0000</td>
+                  <td style="text-align: right;"><span class="badge-verde">+3.1%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABLA 2: MODELOS ÓPTIMOS SARIMA (MERRA-2) -->
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Modelos Óptimos SARIMA (Series MERRA-2)</h3>
+              <p>Selección por mínimo AIC y error de validación (RMSE / MAE)</p>
+            </div>
+            <span class="badge-azul">S = 12 meses</span>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variable</th>
+                  <th>Orden (p,d,q)(P,D,Q,s)</th>
+                  <th>AIC</th>
+                  <th>RMSE</th>
+                  <th style="text-align: right;">MAE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="font-weight:600;">PREC (mm/día)</td>
+                  <td style="font-family:monospace;">(1,0,1)(1,1,1,12)</td>
+                  <td style="font-family:monospace;">1328.2</td>
+                  <td style="font-family:monospace;">1.3824</td>
+                  <td style="text-align: right; font-family:monospace;">0.9463</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">QINFIL (mm/día)</td>
+                  <td style="font-family:monospace;">(1,0,1)(1,1,1,12)</td>
+                  <td style="font-family:monospace;">959.2</td>
+                  <td style="font-family:monospace;">0.9131</td>
+                  <td style="text-align: right; font-family:monospace;">0.6338</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">GWETTOP</td>
+                  <td style="font-family:monospace;">(1,1,0)(0,1,1,12)</td>
+                  <td style="font-family:monospace;">-2147.4</td>
+                  <td style="font-family:monospace;">0.0773</td>
+                  <td style="text-align: right; font-family:monospace;">0.0559</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">GWETROOT</td>
+                  <td style="font-family:monospace;">(1,1,0)(1,1,1,12)</td>
+                  <td style="font-family:monospace;">-2214.8</td>
+                  <td style="font-family:monospace;">0.0770</td>
+                  <td style="text-align: right; font-family:monospace;">0.0555</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">TSOIL1 (°C)</td>
+                  <td style="font-family:monospace;">(1,1,1)(0,1,1,12)</td>
+                  <td style="font-family:monospace;">884.6</td>
+                  <td style="font-family:monospace;">0.7217</td>
+                  <td style="text-align: right; font-family:monospace;">0.6277</td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;">EVPTRNS</td>
+                  <td style="font-family:monospace;">(1,0,1)(1,1,1,12)</td>
+                  <td style="font-family:monospace;">549.3</td>
+                  <td style="font-family:monospace;">0.4285</td>
+                  <td style="text-align: right; font-family:monospace;">0.3423</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+
+
     </section>
     <section>
       <div class="section-header">
