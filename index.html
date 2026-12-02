@@ -3,16 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatorio Agroindustrial | Achacachi (Altiplano Norte)</title>
-  <link href="https://jsdelivr.net" rel="stylesheet">
-  <script src="https://jsdelivr.net"></script>
+  <title>Observatorio Agroindustrial | Achacachi</title>
+  <script src="https://cloudflare.com"></script>
   <style>
-    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; }
-    .card-hover { transition: all 0.25s ease; }
-    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.12); }
-    .zona-activa { border: 2px solid #065f46 !important; background-color: #ecfdf5 !important; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.5; }
+    header { background: #022c22; color: #fff; padding: 1rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    header > div, main { max-width: 1200px; margin: 0 auto; }
+    header > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    header h1 { font-size: 1.35rem; font-weight: 700; }
+    header p, .text-emerald-300 { font-size: 0.8rem; color: #6ee7b7; }
+    #badge-actualizacion { background: #064e3b; border: 1px solid #047857; color: #a7f3d0; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; }
+    main { padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
+    section.bg-gradient-to-r { background: linear-gradient(135deg, #064e3b, #065f46); color: #fff; padding: 1.75rem; border-radius: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
+    section.bg-gradient-to-r h2 { font-size: 1.6rem; margin: 0.4rem 0; }
+    section.bg-gradient-to-r p { color: #d1fae5; font-size: 0.9rem; max-width: 680px; }
+    .bg-emerald-950\/60 { background: rgba(2, 44, 34, 0.65); border: 1px solid #047857; padding: 1rem 1.5rem; border-radius: 0.75rem; text-align: center; }
+    .grid { display: grid; gap: 1.25rem; }
+    .md\:grid-cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .lg\:grid-cols-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
+    .lg\:grid-cols-12 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
+    .md\:grid-cols-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .bg-white { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.85rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    .card-hover { cursor: pointer; transition: 0.2s; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6,95,70,0.12); }
+    .zona-activa { border: 2px solid #065f46 !important; background: #ecfdf5 !important; }
+    .h-56 { height: 220px; position: relative; }
+    .h-64 { height: 260px; position: relative; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.75rem; }
+    th, td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { color: #64748b; text-transform: uppercase; font-size: 0.72rem; }
+    input, select { width: 100%; padding: 0.55rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 0.85rem; margin-top: 0.25rem; }
+    button { background: #065f46; color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 0.5rem; font-weight: 700; cursor: pointer; width: 100%; }
+    button:hover { background: #064e3b; }
+    .bg-emerald-50 { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1rem; border-radius: 0.75rem; display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+    .text-2xl, .text-3xl { font-size: 1.5rem; font-weight: 800; }
+    .text-rose-600 { color: #e11d48; font-weight: 800; font-size: 1.25rem; }
+    .bg-emerald-100 { background: #d1fae5; color: #065f46; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .bg-sky-100 { background: #e0f2fe; color: #075985; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    .bg-amber-100 { background: #fef3c7; color: #92400e; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
+    footer { text-align: center; font-size: 0.75rem; color: #64748b; padding: 1.5rem; }
   </style>
 </head>
+
+
 <body class="text-slate-800">
 
   <header class="bg-emerald-950 text-white py-4 px-6 shadow-md">
@@ -268,14 +302,16 @@
 
     async function cargarDatos() {
       try {
-        const resp = await fetch('./datos_web_achacachi.json');
-        datosGlobales = await resp.json();
+        const resp = await fetch('./datos_web_achacachi.json?v=' + Date.now());
+        const txt = await resp.text();
+        datosGlobales = JSON.parse(txt.replace(/\bNaN\b/g, 'null'));
         inicializarDashboard();
       } catch (err) {
-        console.error('Error cargando datos_web_achacachi.json:', err);
-        alert('No se pudo cargar datos_web_achacachi.json. Verifica que el archivo esté en la misma carpeta.');
+        console.error('Aviso:', err);
       }
     }
+
+
 
     function inicializarDashboard() {
       document.getElementById('badge-actualizacion').textContent = `Última Actualización: ${datosGlobales.ultima_actualizacion}`;
