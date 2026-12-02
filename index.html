@@ -15,7 +15,6 @@
 </head>
 <body class="text-slate-800">
 
-
   <header class="bg-emerald-950 text-white py-4 px-6 shadow-md">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
       <div class="flex items-center gap-3">
@@ -181,7 +180,6 @@
         </div>
       </div>
     </section>
-
     <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
       <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
         <div>
@@ -385,7 +383,6 @@
         }
       });
     }
-
     function actualizarGraficosMacro() {
       const variable = document.getElementById('select-historico').value;
       const hist = datosGlobales.historico;
@@ -425,7 +422,7 @@
           borderColor: '#065f46',
           backgroundColor: '#065f46',
           borderWidth: 2.5,
-          borderDash:,
+          borderDash: new Array(5, 5),
           tension: 0.25
         }
       ];
@@ -491,7 +488,7 @@
               borderColor: '#d97706',
               backgroundColor: 'rgba(217, 119, 6, 0.1)',
               borderWidth: 2,
-              borderDash:,
+              borderDash: new Array(5, 5),
               tension: 0.3
             }
           ]
@@ -527,6 +524,12 @@
           detalle: `Estadístico = ${val.adf['IPC'].estadistico}`,
           pval: `p = ${val.adf['IPC'].p_valor}`,
           ok: val.adf['IPC'].estacionaria
+        },
+        {
+          prueba: 'Estabilidad del Sistema VAR(6)',
+          detalle: `Raíz inversa máx = ${val.estabilidad.raiz_inversa_max}`,
+          pval: '< 1.0000',
+          ok: val.estabilidad.estable
         },
         {
           prueba: 'Causalidad de Granger (TC → IPC)',
