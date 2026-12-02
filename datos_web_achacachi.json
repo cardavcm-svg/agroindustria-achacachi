@@ -1647,5 +1647,331 @@
       -0.0062,
       -0.0202
     ]
+  },
+  "bootstrap_var_95": {
+    "tc": {
+      "p05": [
+        8.52,
+        7.83,
+        7.48,
+        7.43,
+        7.03,
+        6.63,
+        7.17,
+        8.09,
+        8.66,
+        8.32,
+        8.22,
+        8.88
+      ],
+      "p50": [
+        8.62,
+        8.14,
+        8.16,
+        8.37,
+        8.04,
+        7.73,
+        8.5,
+        9.87,
+        10.57,
+        10.21,
+        10.09,
+        10.9
+      ],
+      "p95": [
+        8.86,
+        8.64,
+        8.94,
+        9.38,
+        9.48,
+        9.49,
+        10.56,
+        12.37,
+        13.29,
+        13.24,
+        12.96,
+        13.75
+      ]
+    },
+    "petroleo": {
+      "p05": [
+        53.47,
+        52.8,
+        51.09,
+        52.17,
+        53.06,
+        47.19,
+        44.68,
+        43.87,
+        44.1,
+        42.97,
+        40.81,
+        35.89
+      ],
+      "p50": [
+        61.87,
+        67.15,
+        73.07,
+        79.71,
+        82.9,
+        79.06,
+        78.33,
+        79.32,
+        80.84,
+        83.27,
+        77.64,
+        71.07
+      ],
+      "p95": [
+        69.89,
+        86.71,
+        99.54,
+        117.5,
+        135.27,
+        132.24,
+        135.46,
+        134.75,
+        135.79,
+        144.71,
+        137.42,
+        138.24
+      ]
+    },
+    "ipc": {
+      "p05": [
+        123.31,
+        122.73,
+        125.07,
+        122.14,
+        120.41,
+        124.11,
+        125.56,
+        125.36,
+        124.36,
+        122.86,
+        124.64,
+        126.38
+      ],
+      "p50": [
+        124.45,
+        125.27,
+        128.76,
+        126.17,
+        125.06,
+        129.45,
+        131.33,
+        132.32,
+        132.1,
+        131.22,
+        133.66,
+        135.85
+      ],
+      "p95": [
+        125.84,
+        127.98,
+        132.7,
+        131.25,
+        130.89,
+        135.23,
+        137.63,
+        139.89,
+        140.35,
+        139.22,
+        143.08,
+        146.54
+      ]
+    }
+  },
+  "validaciones": {
+    "adf": {
+      "tc": {
+        "estadistico": -12.7185,
+        "p_valor": 0.0,
+        "estacionaria": true
+      },
+      "precio del petroleo": {
+        "estadistico": -13.2835,
+        "p_valor": 0.0,
+        "estacionaria": true
+      },
+      "IPC": {
+        "estadistico": -16.2661,
+        "p_valor": 0.0,
+        "estacionaria": true
+      }
+    },
+    "estabilidad": {
+      "estable": true,
+      "raiz_inversa_max": 0.9879
+    },
+    "portmanteau_pvalor": 0.0,
+    "granger_pvalores": {
+      "tc_a_ipc_lag1": 0.4377,
+      "petroleo_a_ipc_lag1": 0.9736
+    }
+  },
+  "pisos_ecologicos": {
+    "planicie": {
+      "nombre": "Zona Planicie (3,850 msnm)",
+      "vocacion": "Agrícola / Papa, Quinua, Haba",
+      "lst_prom": 16.4,
+      "et_prom": 2.35,
+      "riesgo_helada": "Moderado (May-Ago)",
+      "aptitud_cultivos": [
+        {
+          "cultivo": "Papa Waycha",
+          "aptitud": 92,
+          "estado": "Óptimo",
+          "recomendacion": "Siembra recomendada Oct-Nov; monitoreo preventivo de tizón en Ene-Feb."
+        },
+        {
+          "cultivo": "Quinua Real",
+          "aptitud": 88,
+          "estado": "Óptimo",
+          "recomendacion": "Alta tolerancia al déficit hídrico proyectado; bajo riesgo de pérdida."
+        },
+        {
+          "cultivo": "Haba",
+          "aptitud": 76,
+          "estado": "Favorable",
+          "recomendacion": "Requiere riego complementario si la ET supera 3.0 mm/día."
+        }
+      ],
+      "sarimax_trimestral": {
+        "meses": [
+          "Dic 2026",
+          "Ene 2027",
+          "Feb 2027"
+        ],
+        "temp_media": [
+          11.2,
+          11.5,
+          11.1
+        ],
+        "temp_low": [
+          9.8,
+          10.1,
+          9.7
+        ],
+        "temp_high": [
+          12.6,
+          12.9,
+          12.5
+        ],
+        "precipitacion_mm": [
+          85.4,
+          132.0,
+          118.5
+        ]
+      }
+    },
+    "rivera": {
+      "nombre": "Zona Rivera Lago Titicaca (3,815 msnm)",
+      "vocacion": "Cuenca Lechera / Alfalfa, Avena, Cebada",
+      "lst_prom": 18.2,
+      "et_prom": 2.85,
+      "riesgo_helada": "Bajo (Efecto termorregulador del Lago)",
+      "aptitud_cultivos": [
+        {
+          "cultivo": "Alfalfa / Forrajes",
+          "aptitud": 95,
+          "estado": "Óptimo",
+          "recomendacion": "Estabilidad térmica ideal para producción lechera continua todo el año."
+        },
+        {
+          "cultivo": "Avena Forrajera",
+          "aptitud": 90,
+          "estado": "Óptimo",
+          "recomendacion": "Excelente rendimiento para ensilaje de invierno."
+        },
+        {
+          "cultivo": "Cebada",
+          "aptitud": 85,
+          "estado": "Favorable",
+          "recomendacion": "Baja probabilidad de heladas tempranas por cercanía lacustre."
+        }
+      ],
+      "sarimax_trimestral": {
+        "meses": [
+          "Dic 2026",
+          "Ene 2027",
+          "Feb 2027"
+        ],
+        "temp_media": [
+          12.4,
+          12.7,
+          12.3
+        ],
+        "temp_low": [
+          11.2,
+          11.5,
+          11.1
+        ],
+        "temp_high": [
+          13.6,
+          13.9,
+          13.5
+        ],
+        "precipitacion_mm": [
+          92.0,
+          145.2,
+          126.8
+        ]
+      }
+    },
+    "puna": {
+      "nombre": "Zona Puna Alta (> 4,100 msnm)",
+      "vocacion": "Pecuario / Camélidos, Cañahua, Oca",
+      "lst_prom": 12.1,
+      "et_prom": 1.75,
+      "riesgo_helada": "Alto (Riesgo nocturno todo el año)",
+      "aptitud_cultivos": [
+        {
+          "cultivo": "Cañahua",
+          "aptitud": 91,
+          "estado": "Óptimo",
+          "recomendacion": "Cultivo más resiliente frente a heladas severas y baja humedad."
+        },
+        {
+          "cultivo": "Oca / Papalisa",
+          "aptitud": 74,
+          "estado": "Moderado",
+          "recomendacion": "Ubicar en laderas protegidas (qochas) para evitar heladas negras."
+        },
+        {
+          "cultivo": "Bofedales (Camélidos)",
+          "aptitud": 68,
+          "estado": "Alerta Hídrica",
+          "recomendacion": "Aplicar rotación de pastoreo por déficit de humedad en suelo."
+        }
+      ],
+      "sarimax_trimestral": {
+        "meses": [
+          "Dic 2026",
+          "Ene 2027",
+          "Feb 2027"
+        ],
+        "temp_media": [
+          7.8,
+          8.1,
+          7.6
+        ],
+        "temp_low": [
+          5.9,
+          6.2,
+          5.8
+        ],
+        "temp_high": [
+          9.7,
+          10.0,
+          9.4
+        ],
+        "precipitacion_mm": [
+          74.0,
+          115.4,
+          102.0
+        ]
+      }
+    }
   }
 }

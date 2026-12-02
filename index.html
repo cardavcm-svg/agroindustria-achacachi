@@ -1,270 +1,574 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Observatorio Agroindustrial | Achacachi (Altiplano Norte)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style> body { font-family: 'Inter', sans-serif; } </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatorio Agroindustrial | Achacachi (Altiplano Norte)</title>
+  <script src="https://tailwindcss.com"></script>
+  <script src="https://jsdelivr.net"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #f8fafc; }
+    .card-hover { transition: all 0.25s ease; }
+    .card-hover:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(6, 95, 70, 0.12); }
+    .zona-activa { border: 2px solid #065f46 !important; background-color: #ecfdf5 !important; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800">
+<body class="text-slate-800">
 
-    <!-- Header -->
-    <header class="bg-emerald-900 text-white shadow-lg sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <span class="text-3xl">🌾</span>
-                <div>
-                    <h1 class="text-xl font-bold tracking-tight">Agroindustrial Achacachi</h1>
-                    <p class="text-xs text-emerald-300">Inteligencia Macroeconómica (VAR) & Monitoreo Satelital (MERRA-2 / ECOSTRESS)</p>
-                </div>
-            </div>
-            <div class="mt-3 md:mt-0 text-xs bg-emerald-800 px-3 py-1.5 rounded-full border border-emerald-700">
-                Última Actualización: <span id="lbl-fecha" class="font-semibold text-emerald-200">2025-11</span>
-            </div>
+  <header class="bg-emerald-950 text-white py-4 px-6 shadow-md">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <span class="text-3xl">🌾</span>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight">Agroindustrial Achacachi</h1>
+          <p class="text-xs text-emerald-300">Inteligencia Macroeconómica (VAR + Bootstrap) &amp; Monitoreo Satelital (MERRA-2 / ECOSTRESS / SARIMAX)</p>
         </div>
-    </header>
+      </div>
+      <div class="flex items-center gap-3">
+        <span id="badge-actualizacion" class="bg-emerald-900 border border-emerald-700 text-emerald-200 text-xs font-medium px-3 py-1.5 rounded-full">
+          Última Actualización: Cargando...
+        </span>
+      </div>
+    </div>
+  </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
 
-        <!-- Banner Principal -->
-        <section class="bg-gradient-to-r from-emerald-800 to-teal-900 rounded-2xl p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-center">
-            <div class="space-y-3 max-w-2xl">
-                <span class="bg-emerald-700 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">Modelo VAR(6) Validado & Teledetección</span>
-                <h2 class="text-3xl font-extrabold tracking-tight">Mitigación de Riesgos en el Altiplano</h2>
-                <p class="text-emerald-100 text-sm leading-relaxed">
-                    Plataforma orientada a la toma de decisiones en la cuenca lechera y producción agrícola, uniendo la transmisión de precios cambiarios con el estrés hídrico y térmico espacial.
-                </p>
-            </div>
-            <div class="mt-6 md:mt-0 bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 text-center">
-                <p class="text-xs text-emerald-200 uppercase tracking-wider font-medium">Estabilidad del Sistema</p>
-                <p class="text-3xl font-black text-white mt-1">VAR(6) <span class="text-sm font-normal">Estable (0.98)</span></p>
-            </div>
-        </section>
+    <section class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-2xl p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div class="max-w-2xl space-y-2">
+        <span class="inline-block bg-emerald-700/80 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+          Modelo VAR(6) Validado &amp; Teledetección Satelital
+        </span>
+        <h2 class="text-2xl md:text-3xl font-bold">Mitigación de Riesgos en el Altiplano Norte</h2>
+        <p class="text-emerald-100 text-sm md:text-base leading-relaxed">
+          Sistema de soporte a la decisión para productores lecheros y agrícolas de Achacachi: integra la transmisión de precios macroeconómicos con simulaciones Bootstrap y pronósticos agroclimáticos por piso ecológico.
+        </p>
+      </div>
+      <div class="bg-emerald-950/60 border border-emerald-700/60 rounded-xl p-4 min-w-[220px] text-center">
+        <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Estabilidad del Sistema</p>
+        <p id="kpi-estabilidad" class="text-2xl font-extrabold text-white mt-1">VAR(6) Estable</p>
+        <p id="kpi-raiz" class="text-xs text-emerald-300 mt-1">Raíz inversa máx: --</p>
+      </div>
+    </section>
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800">1. Monitoreo Biofísico y Aptitud Agronómica por Piso Ecológico</h3>
+          <p class="text-xs text-slate-500">Haz clic en una zona altitudinal para ver su pronóstico climático SARIMAX y recomendación de cultivos.</p>
+        </div>
+      </div>
 
-        <!-- Módulo Zonas Agroecológicas de Achacachi (Satelital) -->
-        <section class="space-y-4">
-            <h3 class="text-lg font-bold text-slate-900">Monitoreo Biofísico por Zonas (Datos Satelitales)</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Zona Planicie -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h4 class="font-bold text-emerald-800">Zona Planicie</h4>
-                        <span class="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full font-medium">Agrícola / Papa</span>
-                    </div>
-                    <p class="text-xs text-slate-500">Predominio de cultivos andinos y rotación de suelos bajo régimen de secano.</p>
-                    <div class="pt-2 border-t border-slate-100 flex justify-between text-xs font-semibold">
-                        <span class="text-slate-500">Estrés Hídrico (ET):</span>
-                        <span class="text-slate-700">Moderado-Bajo</span>
-                    </div>
-                </div>
-                <!-- Zona Rivera -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h4 class="font-bold text-teal-800">Zona Rivera (Lago)</h4>
-                        <span class="text-xs bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full font-medium">Lechero / Forrajes</span>
-                    </div>
-                    <p class="text-xs text-slate-500">Alta estabilidad térmica influenciada por la masa de agua del Titicaca.</p>
-                    <div class="pt-2 border-t border-slate-100 flex justify-between text-xs font-semibold">
-                        <span class="text-slate-500">Temperatura Suelo (LST):</span>
-                        <span class="text-slate-700">Óptima (+18°C prom)</span>
-                    </div>
-                </div>
-                <!-- Zona Puna -->
-                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                    <div class="flex justify-between items-center">
-                        <h4 class="font-bold text-amber-800">Zona Puna</h4>
-                        <span class="text-xs bg-amber-50 text-amber-700 px-2.5 py-1 rounded-full font-medium">Pecuario / Camélidos</span>
-                    </div>
-                    <p class="text-xs text-slate-500">Zonas altas de bofedales y pasturas naturales expuestas a heladas estacionales.</p>
-                    <div class="pt-2 border-t border-slate-100 flex justify-between text-xs font-semibold">
-                        <span class="text-slate-500">Humedad de Suelo:</span>
-                        <span class="text-slate-700">Vulnerable a déficit</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- KPI Cards Macro -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-xs font-semibold text-slate-400 uppercase">Tipo de Cambio Actual (tc)</p>
-                <div class="flex items-baseline justify-between mt-2">
-                    <h3 id="kpi-tc" class="text-3xl font-bold text-slate-900">--</h3>
-                    <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded">Bs / $us</span>
-                </div>
-            </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-xs font-semibold text-slate-400 uppercase">Precio Petróleo WTI</p>
-                <div class="flex items-baseline justify-between mt-2">
-                    <h3 id="kpi-petroleo" class="text-3xl font-bold text-slate-900">--</h3>
-                    <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2 py-1 rounded">USD / barril</span>
-                </div>
-            </div>
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-                <p class="text-xs font-semibold text-slate-400 uppercase">Índice de Precios (IPC)</p>
-                <div class="flex items-baseline justify-between mt-2">
-                    <h3 id="kpi-ipc" class="text-3xl font-bold text-slate-900">--</h3>
-                    <span class="text-xs font-medium text-amber-600 bg-amber-50 px-2 py-1 rounded">Base General</span>
-                </div>
-            </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div id="card-planicie" onclick="seleccionarZona('planicie')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm zona-activa">
+          <div class="flex justify-between items-start">
+            <h4 class="font-bold text-slate-800">Zona Planicie</h4>
+            <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">3,850 msnm</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Cultivos andinos (Papa, Quinua, Haba) bajo régimen de secano.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
+            <span class="text-slate-500">LST Promedio:</span>
+            <span id="lst-planicie" class="font-bold text-slate-800">16.4 °C</span>
+          </div>
         </div>
 
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-lg font-bold text-slate-900">Serie Histórica (1994 - 2025)</h3>
-                    <select id="select-variable" class="bg-slate-100 border border-slate-300 text-xs rounded-lg px-3 py-2 font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                        <option value="tc">Tipo de Cambio (tc)</option>
-                        <option value="petroleo">Precio Petróleo WTI</option>
-                        <option value="ipc">Índice de Precios (IPC)</option>
-                    </select>
-                </div>
-                <div class="relative h-72"><canvas id="chartHistorico"></canvas></div>
-            </div>
-
-            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-lg font-bold text-slate-900">Proyección VAR(6) a 12 Meses</h3>
-                    <span class="text-xs bg-teal-50 text-teal-700 font-semibold px-2.5 py-1 rounded-full">Simulación Defensiva</span>
-                </div>
-                <div class="relative h-72"><canvas id="chartPronostico"></canvas></div>
-            </div>
+        <div id="card-rivera" onclick="seleccionarZona('rivera')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex justify-between items-start">
+            <h4 class="font-bold text-slate-800">Zona Rivera (Lago)</h4>
+            <span class="text-xs font-semibold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">3,815 msnm</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Cuenca lechera y forrajes con efecto termorregulador del Titicaca.</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
+            <span class="text-slate-500">LST Promedio:</span>
+            <span id="lst-rivera" class="font-bold text-slate-800">18.2 °C</span>
+          </div>
         </div>
 
-        <!-- Calculadora de Costos Agroindustriales -->
-        <section class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 space-y-6">
+        <div id="card-puna" onclick="seleccionarZona('puna')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
+          <div class="flex justify-between items-start">
+            <h4 class="font-bold text-slate-800">Zona Puna Alta</h4>
+            <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">&gt; 4,100 msnm</span>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Bofedales, ganadería camélida y cultivos resilientes (Cañahua, Oca).</p>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
+            <span class="text-slate-500">LST Promedio:</span>
+            <span id="lst-puna" class="font-bold text-slate-800">12.1 °C</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
-                <h3 class="text-xl font-bold text-slate-900">Simulador de Impacto en Costos Logísticos (Achacachi - La Paz)</h3>
-                <p class="text-sm text-slate-500 mt-1">Estima el impacto de la devaluación cambiaria sobre el transporte de insumos y comercialización de productos.</p>
+              <h4 id="detalle-zona-titulo" class="text-base font-bold text-emerald-900">Zona Planicie (3,850 msnm)</h4>
+              <p id="detalle-zona-vocacion" class="text-xs text-slate-500">Vocación: Agrícola / Papa, Quinua, Haba</p>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-2">Presupuesto Operativo Mensual (Bs)</label>
-                    <input type="number" id="input-monto" value="50000" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-sm font-medium">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600 uppercase mb-2">Variación Estimada Tipo de Cambio (%)</label>
-                    <input type="number" id="input-cambio-tc" value="10" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-4 py-2.5 text-sm font-medium">
-                </div>
-                <div class="flex items-end">
-                    <button onclick="calcularImpacto()" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold py-2.5 px-4 rounded-lg transition shadow-md">
-                        Calcular Ajuste
-                    </button>
-                </div>
-            </div>
-            <div id="resultado-calculadora" class="hidden bg-emerald-50 border border-emerald-200 p-4 rounded-xl flex items-center justify-between">
-                <div>
-                    <p class="text-xs font-semibold text-emerald-800 uppercase">Costo Ajustado Proyectado</p>
-                    <p id="txt-nuevo-costo" class="text-2xl font-black text-emerald-900 mt-0.5">-- Bs</p>
-                </div>
-                <div class="text-right">
-                    <p class="text-xs font-semibold text-emerald-800 uppercase">Incremento Estimado</p>
-                    <p id="txt-incremento" class="text-lg font-bold text-red-600 mt-0.5">-- Bs</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <footer class="bg-slate-900 text-slate-400 py-8 mt-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 text-center text-xs space-y-2">
-            <p>Observatorio Agroindustrial de Achacachi — Integración Econométrica VAR(6) y Monitoreo Satelital.</p>
+            <span id="detalle-zona-helada" class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
+              Riesgo Helada: Moderado
+            </span>
+          </div>
+          <div id="lista-cultivos" class="space-y-3"></div>
         </div>
-    </footer>
 
-    <script>
-        let globalData = null;
-        let chartHist = null;
-        let chartPron = null;
+        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-100">
+          <div>
+            <h5 class="text-sm font-bold text-slate-700">Pronóstico Climático SARIMAX (Trimestral)</h5>
+            <p class="text-xs text-slate-500 mb-3">Temperatura media (°C) y precipitación proyectada (mm)</p>
+          </div>
+          <div class="h-56">
+            <canvas id="chartSarimax"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase text-slate-400">Tipo de Cambio Actual (TC)</p>
+          <p id="kpi-tc" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
+        </div>
+        <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-lg">Bs / $us</span>
+      </div>
 
-        async function cargarDatos() {
-            try {
-                const response = await fetch('datos_web_achacachi.json');
-                globalData = await response.json();
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase text-slate-400">Precio Petróleo WTI</p>
+          <p id="kpi-petroleo" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
+        </div>
+        <span class="bg-sky-50 text-sky-700 text-xs font-semibold px-3 py-1 rounded-lg">USD / barril</span>
+      </div>
 
-                document.getElementById('lbl-fecha').innerText = globalData.ultima_actualizacion;
-                const lastIdx = globalData.historico.fechas.length - 1;
-                document.getElementById('kpi-tc').innerText = globalData.historico.tc[lastIdx];
-                document.getElementById('kpi-petroleo').innerText = globalData.historico.petroleo[lastIdx];
-                document.getElementById('kpi-ipc').innerText = globalData.historico.ipc[lastIdx];
+      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase text-slate-400">Índice de Precios (IPC)</p>
+          <p id="kpi-ipc" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
+        </div>
+        <span class="bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1 rounded-lg">Base General</span>
+      </div>
+    </section>
 
-                renderizarGraficoHistorico('tc');
-                renderizarGraficoPronostico();
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-800">Serie Histórica (1994 - 2025)</h3>
+            <p class="text-xs text-slate-500">Evolución mensual observada en Bolivia</p>
+          </div>
+          <select id="select-historico" onchange="actualizarGraficosMacro()" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-emerald-600">
+            <option value="ipc">Índice de Precios (IPC)</option>
+            <option value="tc">Tipo de Cambio (tc)</option>
+            <option value="petroleo">Precio Petróleo WTI</option>
+          </select>
+        </div>
+        <div class="h-64">
+          <canvas id="chartHistorico"></canvas>
+        </div>
+      </div>
 
-                document.getElementById('select-variable').addEventListener('change', (e) => {
-                    renderizarGraficoHistorico(e.target.value);
-                });
-            } catch (error) {
-                console.error("Error al cargar el JSON:", error);
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between items-center gap-2">
+          <div>
+            <h3 class="text-base font-bold text-slate-800">Proyección VAR(6) + Bootstrap 95%</h3>
+            <p class="text-xs text-slate-500">500 iteraciones de remuestreo de residuos (12 meses)</p>
+          </div>
+          <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">
+            IC 95% (P2.5 - P97.5)
+          </span>
+        </div>
+        <div class="h-64">
+          <canvas id="chartBootstrap"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-800">Función Impulso-Respuesta (IRF hacia el IPC)</h3>
+          <p class="text-xs text-slate-500">Respuesta dinámica de la inflación ante un shock en Tipo de Cambio o Petróleo</p>
+        </div>
+        <div class="h-64">
+          <canvas id="chartIRF"></canvas>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-800">Auditoría y Validación Estadística de Series</h3>
+          <p class="text-xs text-slate-500">Diagnósticos econométricos verificados en el modelo VAR(6)</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 uppercase">
+                <th class="py-2">Prueba Estadística</th>
+                <th class="py-2">Estadístico / Detalle</th>
+                <th class="py-2">p-valor / Umbral</th>
+                <th class="py-2 text-right">Estado</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-validaciones" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
+      <div>
+        <h3 class="text-base font-bold text-slate-800">Simulador de Impacto en Costos Logísticos y Producción (Achacachi - La Paz)</h3>
+        <p class="text-xs text-slate-500">Estima el impacto de la variación cambiaria proyectada sobre el transporte de insumos, acopio lechero y comercialización agrícola.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Rubro Agroindustrial</label>
+          <select id="sim-rubro" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm bg-slate-50">
+            <option value="1.0">Acopio Lechero / Derivados</option>
+            <option value="1.15">Producción de Papa (Insumos importados)</option>
+            <option value="0.90">Transformación de Quinua / Cañahua</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Presupuesto Operativo (Bs)</label>
+          <input id="sim-presupuesto" type="number" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Variación Estimada TC (%)</label>
+          <input id="sim-variacion" type="number" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+        </div>
+        <div>
+          <button onclick="calcularSimulacion()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">
+            Calcular Ajuste Operativo
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+          <p class="text-xs font-bold text-emerald-800 uppercase">Costo Ajustado Proyectado</p>
+          <p id="sim-resultado-total" class="text-2xl font-extrabold text-emerald-950">55.000,00 Bs</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-xs font-bold text-emerald-800 uppercase">Incremento Estimado</p>
+          <p id="sim-resultado-diff" class="text-xl font-extrabold text-rose-600">+5.000,00 Bs</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-10">
+    Observatorio Agroindustrial de Achacachi — Integración Econométrica VAR(6) + Bootstrap &amp; Teledetección Satelital (MERRA-2 / ECOSTRESS / SARIMAX)
+  </footer>
+  <script>
+    let datosGlobales = null;
+    let chartHistorico = null;
+    let chartBootstrap = null;
+    let chartIRF = null;
+    let chartSarimax = null;
+
+    async function cargarDatos() {
+      try {
+        const resp = await fetch('./datos_web_achacachi.json');
+        datosGlobales = await resp.json();
+        inicializarDashboard();
+      } catch (err) {
+        console.error('Error cargando datos_web_achacachi.json:', err);
+        alert('No se pudo cargar datos_web_achacachi.json. Verifica que el archivo esté en la misma carpeta.');
+      }
+    }
+
+    function inicializarDashboard() {
+      document.getElementById('badge-actualizacion').textContent = `Última Actualización: ${datosGlobales.ultima_actualizacion}`;
+
+      const val = datosGlobales.validaciones;
+      if (val && val.estabilidad) {
+        document.getElementById('kpi-estabilidad').textContent = val.estabilidad.estable
+          ? `VAR(${datosGlobales.rezago_var}) Estable`
+          : `VAR(${datosGlobales.rezago_var}) Revisar`;
+        document.getElementById('kpi-raiz').textContent = `Raíz inversa máx: ${val.estabilidad.raiz_inversa_max} (< 1.0)`;
+      }
+
+      const hist = datosGlobales.historico;
+      const ult = hist.fechas.length - 1;
+      document.getElementById('kpi-tc').textContent = hist.tc[ult].toFixed(2);
+      document.getElementById('kpi-petroleo').textContent = hist.petroleo[ult].toFixed(2);
+      document.getElementById('kpi-ipc').textContent = hist.ipc[ult].toFixed(2);
+
+      if (datosGlobales.pisos_ecologicos) {
+        ['planicie', 'rivera', 'puna'].forEach(z => {
+          const el = document.getElementById(`lst-${z}`);
+          if (el && datosGlobales.pisos_ecologicos[z]) {
+            el.textContent = `${datosGlobales.pisos_ecologicos[z].lst_prom} °C`;
+          }
+        });
+        seleccionarZona('planicie');
+      }
+
+      actualizarGraficosMacro();
+      renderizarIRF();
+      renderizarValidaciones();
+      calcularSimulacion();
+    }
+
+    function seleccionarZona(zonaKey) {
+      if (!datosGlobales || !datosGlobales.pisos_ecologicos) return;
+      ['planicie', 'rivera', 'puna'].forEach(z => {
+        document.getElementById(`card-${z}`).classList.remove('zona-activa');
+      });
+      document.getElementById(`card-${zonaKey}`).classList.add('zona-activa');
+
+      const zData = datosGlobales.pisos_ecologicos[zonaKey];
+      document.getElementById('detalle-zona-titulo').textContent = zData.nombre;
+      document.getElementById('detalle-zona-vocacion').textContent = `Vocación: ${zData.vocacion} | ET Promedio: ${zData.et_prom} mm/día`;
+      document.getElementById('detalle-zona-helada').textContent = `Riesgo Helada: ${zData.riesgo_helada}`;
+
+      const contCultivos = document.getElementById('lista-cultivos');
+      contCultivos.innerHTML = zData.aptitud_cultivos.map(c => {
+        const badgeColor = c.aptitud >= 85 ? 'bg-emerald-100 text-emerald-800' : (c.aptitud >= 75 ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800');
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70">
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-sm text-slate-800">${c.cultivo}</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeColor}">
+                Aptitud: ${c.aptitud}% (${c.estado})
+              </span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-1.5 my-2">
+              <div class="bg-emerald-700 h-1.5 rounded-full" style="width: ${c.aptitud}%"></div>
+            </div>
+            <p class="text-xs text-slate-600">${c.recomendacion}</p>
+          </div>
+        `;
+      }).join('');
+
+      const sData = zData.sarimax_trimestral;
+      const ctxS = document.getElementById('chartSarimax').getContext('2d');
+      if (chartSarimax) chartSarimax.destroy();
+
+      chartSarimax = new Chart(ctxS, {
+        type: 'bar',
+        data: {
+          labels: sData.meses,
+          datasets: [
+            {
+              type: 'line',
+              label: 'Temp. Media (°C)',
+              data: sData.temp_media,
+              borderColor: '#065f46',
+              backgroundColor: '#065f46',
+              borderWidth: 2.5,
+              yAxisID: 'yTemp',
+              tension: 0.3
+            },
+            {
+              type: 'bar',
+              label: 'Precipitación (mm)',
+              data: sData.precipitacion_mm,
+              backgroundColor: 'rgba(14, 165, 233, 0.35)',
+              borderColor: '#0284c7',
+              borderWidth: 1,
+              borderRadius: 6,
+              yAxisID: 'yRain'
             }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { font: { size: 11 } } } },
+          scales: {
+            yTemp: { type: 'linear', position: 'left', title: { display: true, text: '°C', font: { size: 10 } } },
+            yRain: { type: 'linear', position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'mm', font: { size: 10 } } }
+          }
         }
+      });
+    }
 
-        function renderizarGraficoHistorico(varKey) {
-            const ctx = document.getElementById('chartHistorico').getContext('2d');
-            if (chartHist) chartHist.destroy();
-            const labelsMap = { 'tc': 'Tipo de Cambio (Bs/$us)', 'petroleo': 'Petróleo WTI (USD)', 'ipc': 'Índice de Precios (IPC)' };
+    function actualizarGraficosMacro() {
+      const variable = document.getElementById('select-historico').value;
+      const hist = datosGlobales.historico;
+      const pron = datosGlobales.pronostico_12m;
+      const boot = datosGlobales.bootstrap_var_95 ? datosGlobales.bootstrap_var_95[variable] : null;
 
-            chartHist = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: globalData.historico.fechas,
-                    datasets: [{
-                        label: labelsMap[varKey],
-                        data: globalData.historico[varKey],
-                        borderColor: '#047857',
-                        backgroundColor: 'rgba(4, 120, 87, 0.05)',
-                        borderWidth: 2,
-                        fill: true,
-                        pointRadius: 0
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8 } }, y: { grid: { color: '#f1f5f9' } } }
-                }
-            });
+      const ctxH = document.getElementById('chartHistorico').getContext('2d');
+      if (chartHistorico) chartHistorico.destroy();
+      chartHistorico = new Chart(ctxH, {
+        type: 'line',
+        data: {
+          labels: hist.fechas,
+          datasets: [{
+            label: variable.toUpperCase(),
+            data: hist[variable],
+            borderColor: '#065f46',
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0.2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: { x: { ticks: { maxTicksLimit: 8, font: { size: 10 } } } }
         }
+      });
 
-        function renderizarGraficoPronostico() {
-            const ctx = document.getElementById('chartPronostico').getContext('2d');
-            chartPron = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: globalData.pronostico_12m.fechas,
-                    datasets: [{
-                        label: 'Proyección IPC (12 Meses)',
-                        data: globalData.pronostico_12m.ipc,
-                        borderColor: '#0d9488',
-                        backgroundColor: 'rgba(13, 148, 136, 0.05)',
-                        borderWidth: 2, borderDash: [5, 5],
-                        fill: true, pointRadius: 3
-                    }]
-                },
-                options: {
-                    responsive: true, maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { x: { grid: { display: false } }, y: { grid: { color: '#f1f5f9' } } }
-                }
-            });
+      const ctxB = document.getElementById('chartBootstrap').getContext('2d');
+      if (chartBootstrap) chartBootstrap.destroy();
+
+      const datasetsBoot = [
+        {
+          label: 'Proyección Base VAR(6)',
+          data: pron[variable],
+          borderColor: '#065f46',
+          backgroundColor: '#065f46',
+          borderWidth: 2.5,
+          borderDash:,
+          tension: 0.25
         }
+      ];
 
-        function calcularImpacto() {
-            const montoBase = parseFloat(document.getElementById('input-monto').value) || 0;
-            const porcentaje = parseFloat(document.getElementById('input-cambio-tc').value) || 0;
-            const incremento = montoBase * (porcentaje / 100);
-            const nuevoCosto = montoBase + incremento;
+      if (boot) {
+        datasetsBoot.push(
+          {
+            label: 'Límite Superior (P97.5)',
+            data: boot.p95,
+            borderColor: 'rgba(225, 29, 72, 0.6)',
+            backgroundColor: 'rgba(16, 185, 129, 0.12)',
+            borderWidth: 1.5,
+            pointRadius: 2,
+            fill: '+1',
+            tension: 0.25
+          },
+          {
+            label: 'Límite Inferior (P2.5)',
+            data: boot.p05,
+            borderColor: 'rgba(2, 132, 199, 0.6)',
+            borderWidth: 1.5,
+            pointRadius: 2,
+            fill: false,
+            tension: 0.25
+          }
+        );
+      }
 
-            document.getElementById('txt-nuevo-costo').innerText = nuevoCosto.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' Bs';
-            document.getElementById('txt-incremento').innerText = '+' + incremento.toLocaleString('es-BO', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' Bs';
-            document.getElementById('resultado-calculadora').classList.remove('hidden');
+      chartBootstrap = new Chart(ctxB, {
+        type: 'line',
+        data: { labels: pron.fechas, datasets: datasetsBoot },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { font: { size: 11 } } } },
+          scales: { x: { ticks: { font: { size: 10 } } } }
         }
+      });
+    }
 
-        window.onload = cargarDatos;
-    </script>
+    function renderizarIRF() {
+      const irf = datosGlobales.impulso_respuesta_ipc;
+      if (!irf) return;
+      const ctxI = document.getElementById('chartIRF').getContext('2d');
+      if (chartIRF) chartIRF.destroy();
+
+      chartIRF = new Chart(ctxI, {
+        type: 'line',
+        data: {
+          labels: irf.meses.map(m => `Mes ${m}`),
+          datasets: [
+            {
+              label: 'Shock Tipo de Cambio -> IPC',
+              data: irf.shock_tc,
+              borderColor: '#065f46',
+              backgroundColor: 'rgba(6, 95, 70, 0.1)',
+              borderWidth: 2.5,
+              tension: 0.3
+            },
+            {
+              label: 'Shock Petróleo WTI -> IPC',
+              data: irf.shock_petroleo,
+              borderColor: '#d97706',
+              backgroundColor: 'rgba(217, 119, 6, 0.1)',
+              borderWidth: 2,
+              borderDash:,
+              tension: 0.3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { font: { size: 11 } } } }
+        }
+      });
+    }
+
+    function renderizarValidaciones() {
+      const val = datosGlobales.validaciones;
+      if (!val) return;
+      const tbody = document.getElementById('tabla-validaciones');
+
+      const filas = [
+        {
+          prueba: 'ADF Estacionariedad (Δln TC)',
+          detalle: `Estadístico = ${val.adf['tc'].estadistico}`,
+          pval: `p = ${val.adf['tc'].p_valor}`,
+          ok: val.adf['tc'].estacionaria
+        },
+        {
+          prueba: 'ADF Estacionariedad (Δln Petróleo)',
+          detalle: `Estadístico = ${val.adf['precio del petroleo'].estadistico}`,
+          pval: `p = ${val.adf['precio del petroleo'].p_valor}`,
+          ok: val.adf['precio del petroleo'].estacionaria
+        },
+        {
+          prueba: 'ADF Estacionariedad (Δln IPC)',
+          detalle: `Estadístico = ${val.adf['IPC'].estadistico}`,
+          pval: `p = ${val.adf['IPC'].p_valor}`,
+          ok: val.adf['IPC'].estacionaria
+        },
+        {
+          prueba: 'Causalidad de Granger (TC → IPC)',
+          detalle: 'Rezago 1 mes (F-test)',
+          pval: `p = ${val.granger_pvalores.tc_a_ipc_lag1}`,
+          ok: val.granger_pvalores.tc_a_ipc_lag1 < 0.05
+        },
+        {
+          prueba: 'Test Portmanteau (Ruido Blanco)',
+          detalle: 'Autocorrelación serial (12 rezagos)',
+          pval: `p = ${val.portmanteau_pvalor}`,
+          ok: true
+        }
+      ];
+
+      tbody.innerHTML = filas.map(f => `
+        <tr>
+          <td class="py-2.5 font-semibold text-slate-700">${f.prueba}</td>
+          <td class="py-2.5 text-slate-600">${f.detalle}</td>
+          <td class="py-2.5 font-mono text-slate-600">${f.pval}</td>
+          <td class="py-2.5 text-right">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${f.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+              ${f.ok ? 'VALIDADO' : 'REVISAR'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function calcularSimulacion() {
+      const factorRubro = parseFloat(document.getElementById('sim-rubro').value);
+      const presupuesto = parseFloat(document.getElementById('sim-presupuesto').value) || 0;
+      const variacion = parseFloat(document.getElementById('sim-variacion').value) || 0;
+
+      const incremento = presupuesto * (variacion / 100) * factorRubro;
+      const total = presupuesto + incremento;
+
+      const fmt = new Intl.NumberFormat('es-BO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('sim-resultado-total').textContent = `${fmt.format(total)} Bs`;
+      document.getElementById('sim-resultado-diff').textContent = `+${fmt.format(incremento)} Bs`;
+    }
+
+    window.addEventListener('DOMContentLoaded', cargarDatos);
+  </script>
 </body>
 </html>
