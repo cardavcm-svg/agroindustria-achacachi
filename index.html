@@ -3,294 +3,445 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Observatorio Agroindustrial | Achacachi</title>
+  <title>Observatorio Agroindustrial | Achacachi (Altiplano Norte)</title>
   <script src="./chart.js"></script>
   <style>
+    :root {
+      --verde-oscuro: #022c22;
+      --verde-primario: #064e3b;
+      --verde-medio: #065f46;
+      --verde-claro: #ecfdf5;
+      --verde-borde: #a7f3d0;
+      --fondo: #f1f5f9;
+      --texto: #1e293b;
+      --texto-suave: #64748b;
+      --borde: #e2e8f0;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.5; }
-    header { background: #022c22; color: #fff; padding: 1rem 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    header > div, main { max-width: 1200px; margin: 0 auto; }
-    header > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-    header h1 { font-size: 1.35rem; font-weight: 700; }
-    header p, .text-emerald-300 { font-size: 0.8rem; color: #6ee7b7; }
-    #badge-actualizacion { background: #064e3b; border: 1px solid #047857; color: #a7f3d0; padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; }
-    main { padding: 1.5rem 1rem; display: flex; flex-direction: column; gap: 1.5rem; }
-    section.bg-gradient-to-r { background: linear-gradient(135deg, #064e3b, #065f46); color: #fff; padding: 1.75rem; border-radius: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; }
-    section.bg-gradient-to-r h2 { font-size: 1.6rem; margin: 0.4rem 0; }
-    section.bg-gradient-to-r p { color: #d1fae5; font-size: 0.9rem; max-width: 680px; }
-    .bg-emerald-950\/60 { background: rgba(2, 44, 34, 0.65); border: 1px solid #047857; padding: 1rem 1.5rem; border-radius: 0.75rem; text-align: center; }
-    .grid { display: grid; gap: 1.25rem; }
-    .md\:grid-cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-    .lg\:grid-cols-2 { grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); }
-    .lg\:grid-cols-12 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
-    .md\:grid-cols-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    .bg-white { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.85rem; padding: 1.25rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .card-hover { cursor: pointer; transition: 0.2s; }
-    .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6,95,70,0.12); }
-    .zona-activa { border: 2px solid #065f46 !important; background: #ecfdf5 !important; }
-    .h-56 { height: 220px; position: relative; }
-    .h-64 { height: 260px; position: relative; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 0.75rem; }
-    th, td { padding: 0.6rem 0.5rem; border-bottom: 1px solid #e2e8f0; text-align: left; }
-    th { color: #64748b; text-transform: uppercase; font-size: 0.72rem; }
-    input, select { width: 100%; padding: 0.55rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 0.85rem; margin-top: 0.25rem; }
-    button { background: #065f46; color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 0.5rem; font-weight: 700; cursor: pointer; width: 100%; }
-    button:hover { background: #064e3b; }
-    .bg-emerald-50 { background: #ecfdf5; border: 1px solid #a7f3d0; padding: 1rem; border-radius: 0.75rem; display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
-    .text-2xl, .text-3xl { font-size: 1.5rem; font-weight: 800; }
-    .text-rose-600 { color: #e11d48; font-weight: 800; font-size: 1.25rem; }
-    .bg-emerald-100 { background: #d1fae5; color: #065f46; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .bg-sky-100 { background: #e0f2fe; color: #075985; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    .bg-amber-100 { background: #fef3c7; color: #92400e; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; }
-    footer { text-align: center; font-size: 0.75rem; color: #64748b; padding: 1.5rem; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--verde-oscuro);
+      color: #ffffff;
+      padding: 1.1rem 1.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .header-inner, main { max-width: 1220px; margin: 0 auto; }
+    .header-inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .brand { display: flex; align-items: center; gap: 0.85rem; }
+    .brand-icon { font-size: 2rem; }
+    .brand h1 { font-size: 1.35rem; font-weight: 700; }
+    .brand p { font-size: 0.8rem; color: #6ee7b7; margin-top: 0.1rem; }
+    #badge-actualizacion {
+      background: var(--verde-primario);
+      border: 1px solid #047857;
+      color: #a7f3d0;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    main { padding: 1.75rem 1.25rem; display: flex; flex-direction: column; gap: 1.75rem; }
+    .hero-banner {
+      background: linear-gradient(135deg, var(--verde-primario) 0%, var(--verde-medio) 100%);
+      color: #ffffff;
+      padding: 2rem;
+      border-radius: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);
+    }
+    .hero-text { max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #d1fae5;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+    .hero-text h2 { font-size: 1.75rem; font-weight: 800; margin-bottom: 0.5rem; line-height: 1.2; }
+    .hero-text p { color: #d1fae5; font-size: 0.92rem; }
+    .hero-kpi {
+      background: rgba(2, 44, 34, 0.65);
+      border: 1px solid #047857;
+      padding: 1.1rem 1.6rem;
+      border-radius: 0.85rem;
+      text-align: center;
+      min-width: 230px;
+    }
+    .hero-kpi-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: #6ee7b7; font-weight: 700; }
+    #kpi-estabilidad { font-size: 1.45rem; font-weight: 800; margin: 0.25rem 0; }
+    #kpi-raiz { font-size: 0.78rem; color: #a7f3d0; }
+    .section-header { margin-bottom: 0.9rem; }
+    .section-header h3 { font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+    .section-header p { font-size: 0.82rem; color: var(--texto-suave); margin-top: 0.15rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1.5rem; }
+    .grid-zona { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.5rem; margin-top: 1.25rem; }
+    @media (max-width: 900px) { .grid-zona, .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--borde);
+      border-radius: 0.9rem;
+      padding: 1.4rem;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .zona-card { cursor: pointer; transition: all 0.2s ease; }
+    .zona-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(6, 95, 70, 0.1); }
+    .zona-activa { border: 2px solid var(--verde-medio) !important; background-color: var(--verde-claro) !important; }
+    .zona-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+    .zona-top h4 { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
+    .zona-desc { font-size: 0.82rem; color: var(--texto-suave); min-height: 2.4rem; }
+    .zona-footer {
+      margin-top: 0.9rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--borde);
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+    .detalle-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 0.9rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--borde);
+    }
+    #detalle-zona-titulo { font-size: 1.05rem; font-weight: 700; color: var(--verde-primario); }
+    #detalle-zona-vocacion { font-size: 0.8rem; color: var(--texto-suave); margin-top: 0.15rem; }
+    #detalle-zona-helada {
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    #lista-cultivos { display: flex; flex-direction: column; gap: 0.85rem; }
+    #lista-cultivos > div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.9rem 1rem; }
+    #lista-cultivos .flex { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    #lista-cultivos .font-bold.text-sm { font-weight: 700; font-size: 0.92rem; color: #0f172a; }
+    #lista-cultivos .w-full { width: 100%; background: #e2e8f0; height: 7px; border-radius: 999px; margin: 0.55rem 0; overflow: hidden; }
+    #lista-cultivos .bg-emerald-700 { background: var(--verde-medio); height: 100%; border-radius: 999px; }
+    #lista-cultivos p { font-size: 0.8rem; color: #475569; }
+    .sarimax-box { background: #f8fafc; border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .sarimax-box h5 { font-size: 0.9rem; font-weight: 700; color: #0f172a; }
+    .sarimax-box p { font-size: 0.78rem; color: var(--texto-suave); margin-bottom: 0.75rem; }
+    .kpi-card { display: flex; justify-content: space-between; align-items: flex-start; }
+    .kpi-label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--texto-suave); letter-spacing: 0.03em; }
+    .kpi-value { font-size: 2rem; font-weight: 800; color: #0f172a; margin-top: 0.25rem; line-height: 1.1; }
+    .badge-verde, .bg-emerald-100 { background: #d1fae5; color: #065f46; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-azul, .bg-sky-100 { background: #e0f2fe; color: #075985; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-ambar, .bg-amber-100 { background: #fef3c7; color: #92400e; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .badge-rojo, .bg-rose-100 { background: #ffe4e6; color: #9f1239; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .chart-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .chart-header h3 { font-size: 1rem; font-weight: 700; color: #0f172a; }
+    .chart-header p { font-size: 0.78rem; color: var(--texto-suave); }
+    .chart-container-sm { height: 230px; position: relative; }
+    .chart-container-md { height: 270px; position: relative; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.5rem; }
+    th, td { padding: 0.65rem 0.5rem; border-bottom: 1px solid var(--borde); text-align: left; }
+    th { color: var(--texto-suave); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; align-items: end; margin: 1rem 0; }
+    .form-group label { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: #475569; margin-bottom: 0.35rem; }
+    input, select { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1; border-radius: 0.55rem; font-size: 0.88rem; background: #f8fafc; color: #0f172a; }
+    select.select-inline { width: auto; padding: 0.45rem 0.75rem; font-size: 0.8rem; font-weight: 600; }
+    button.btn-primary { width: 100%; background: var(--verde-medio); color: #ffffff; border: none; padding: 0.65rem 1rem; border-radius: 0.55rem; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    button.btn-primary:hover { background: var(--verde-primario); }
+    .sim-result-box { background: var(--verde-claro); border: 1px solid var(--verde-borde); border-radius: 0.8rem; padding: 1.1rem 1.4rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .sim-result-box p.label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--verde-primario); }
+    #sim-resultado-total { font-size: 1.6rem; font-weight: 800; color: var(--verde-oscuro); }
+    #sim-resultado-diff { font-size: 1.35rem; font-weight: 800; color: #e11d48; }
+    .alerta-box { background: #f8fafc; border: 1px solid var(--borde); border-radius: 0.75rem; padding: 1rem; }
+    .alerta-box.destacada { background: var(--verde-claro); border-color: var(--verde-borde); }
+    .alerta-box h4 { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; color: #334155; margin-bottom: 0.35rem; }
+    .alerta-box.destacada h4 { color: var(--verde-primario); }
+    .alerta-box p { font-size: 0.82rem; color: #475569; }
+    .alerta-box.destacada p { color: var(--verde-primario); }
+    footer { text-align: center; font-size: 0.78rem; color: var(--texto-suave); padding: 1.5rem; border-top: 1px solid var(--borde); margin-top: 1rem; }
   </style>
 </head>
+<body>
 
-
-<body class="text-slate-800">
-
-  <header class="bg-emerald-950 text-white py-4 px-6 shadow-md">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-3">
-      <div class="flex items-center gap-3">
-        <span class="text-3xl">🌾</span>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-icon">🌾</span>
         <div>
-          <h1 class="text-xl font-bold tracking-tight">Agroindustrial Achacachi</h1>
-          <p class="text-xs text-emerald-300">Inteligencia Macroeconómica (VAR + Bootstrap) &amp; Monitoreo Satelital (MERRA-2 / ECOSTRESS / SARIMAX)</p>
+          <h1>Agroindustrial Achacachi</h1>
+          <p>Inteligencia Macroeconómica (VAR + Bootstrap) &amp; Monitoreo Satelital (MERRA-2 / ECOSTRESS / SARIMAX)</p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span id="badge-actualizacion" class="bg-emerald-900 border border-emerald-700 text-emerald-200 text-xs font-medium px-3 py-1.5 rounded-full">
-          Última Actualización: Cargando...
-        </span>
-      </div>
+      <span id="badge-actualizacion">Última Actualización: Cargando...</span>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+  <main>
 
-    <section class="bg-gradient-to-r from-emerald-900 to-emerald-800 rounded-2xl p-6 md:p-8 text-white shadow-lg flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-      <div class="max-w-2xl space-y-2">
-        <span class="inline-block bg-emerald-700/80 text-emerald-100 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
-          Modelo VAR(6) Validado &amp; Teledetección Satelital
-        </span>
-        <h2 class="text-2xl md:text-3xl font-bold">Mitigación de Riesgos en el Altiplano Norte</h2>
-        <p class="text-emerald-100 text-sm md:text-base leading-relaxed">
-          Sistema de soporte a la decisión para productores lecheros y agrícolas de Achacachi: integra la transmisión de precios macroeconómicos con simulaciones Bootstrap y pronósticos agroclimáticos por piso ecológico.
-        </p>
+    <section class="hero-banner">
+      <div class="hero-text">
+        <span class="hero-tag">Modelo VAR(6) Validado &amp; Teledetección Satelital</span>
+        <h2>Mitigación de Riesgos en el Altiplano Norte</h2>
+        <p>Sistema de soporte a la decisión para productores lecheros y agrícolas de Achacachi: integra la transmisión de precios macroeconómicos con simulaciones Bootstrap y pronósticos agroclimáticos por piso ecológico.</p>
       </div>
-      <div class="bg-emerald-950/60 border border-emerald-700/60 rounded-xl p-4 min-w-[220px] text-center">
-        <p class="text-xs uppercase tracking-wider text-emerald-300 font-semibold">Estabilidad del Sistema</p>
-        <p id="kpi-estabilidad" class="text-2xl font-extrabold text-white mt-1">VAR(6) Estable</p>
-        <p id="kpi-raiz" class="text-xs text-emerald-300 mt-1">Raíz inversa máx: --</p>
+      <div class="hero-kpi">
+        <p class="hero-kpi-label">Estabilidad del Sistema</p>
+        <p id="kpi-estabilidad">VAR(6) Estable</p>
+        <p id="kpi-raiz">Raíz inversa máx: --</p>
       </div>
     </section>
-    <section class="space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+
+    <section>
+      <div class="section-header">
+        <h3>1. Monitor Zonal Achacachi: Biofísica y Aptitud Agronómica</h3>
+        <p>Selecciona un piso altitudinal para visualizar su pronóstico climático SARIMAX y el índice de aptitud de cultivos.</p>
+      </div>
+
+      <div class="grid-3">
+        <div id="card-planicie" onclick="seleccionarZona('planicie')" class="card zona-card zona-activa">
+          <div class="zona-top">
+            <h4>Zona Planicie</h4>
+            <span class="badge-verde">3,850 msnm</span>
+          </div>
+          <p class="zona-desc">Cultivos andinos (Papa, Quinua, Haba) bajo régimen de secano.</p>
+          <div class="zona-footer">
+            <span style="color: var(--texto-suave);">LST Promedio:</span>
+            <strong id="lst-planicie">16.4 °C</strong>
+          </div>
+        </div>
+
+        <div id="card-rivera" onclick="seleccionarZona('rivera')" class="card zona-card">
+          <div class="zona-top">
+            <h4>Zona Rivera (Lago)</h4>
+            <span class="badge-azul">3,815 msnm</span>
+          </div>
+          <p class="zona-desc">Cuenca lechera y forrajes con efecto termorregulador del Titicaca.</p>
+          <div class="zona-footer">
+            <span style="color: var(--texto-suave);">LST Promedio:</span>
+            <strong id="lst-rivera">18.2 °C</strong>
+          </div>
+        </div>
+
+        <div id="card-puna" onclick="seleccionarZona('puna')" class="card zona-card">
+          <div class="zona-top">
+            <h4>Zona Puna Alta</h4>
+            <span class="badge-ambar">&gt; 4,100 msnm</span>
+          </div>
+          <p class="zona-desc">Bofedales, ganadería camélida y cultivos resilientes (Cañahua, Oca).</p>
+          <div class="zona-footer">
+            <span style="color: var(--texto-suave);">LST Promedio:</span>
+            <strong id="lst-puna">12.1 °C</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card grid-zona">
         <div>
-          <h3 class="text-lg font-bold text-slate-800">1. Monitoreo Biofísico y Aptitud Agronómica por Piso Ecológico</h3>
-          <p class="text-xs text-slate-500">Haz clic en una zona altitudinal para ver su pronóstico climático SARIMAX y recomendación de cultivos.</p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div id="card-planicie" onclick="seleccionarZona('planicie')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm zona-activa">
-          <div class="flex justify-between items-start">
-            <h4 class="font-bold text-slate-800">Zona Planicie</h4>
-            <span class="text-xs font-semibold bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full">3,850 msnm</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-2">Cultivos andinos (Papa, Quinua, Haba) bajo régimen de secano.</p>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
-            <span class="text-slate-500">LST Promedio:</span>
-            <span id="lst-planicie" class="font-bold text-slate-800">16.4 °C</span>
-          </div>
-        </div>
-
-        <div id="card-rivera" onclick="seleccionarZona('rivera')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex justify-between items-start">
-            <h4 class="font-bold text-slate-800">Zona Rivera (Lago)</h4>
-            <span class="text-xs font-semibold bg-sky-100 text-sky-800 px-2.5 py-0.5 rounded-full">3,815 msnm</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-2">Cuenca lechera y forrajes con efecto termorregulador del Titicaca.</p>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
-            <span class="text-slate-500">LST Promedio:</span>
-            <span id="lst-rivera" class="font-bold text-slate-800">18.2 °C</span>
-          </div>
-        </div>
-
-        <div id="card-puna" onclick="seleccionarZona('puna')" class="card-hover cursor-pointer bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
-          <div class="flex justify-between items-start">
-            <h4 class="font-bold text-slate-800">Zona Puna Alta</h4>
-            <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">&gt; 4,100 msnm</span>
-          </div>
-          <p class="text-xs text-slate-500 mt-2">Bofedales, ganadería camélida y cultivos resilientes (Cañahua, Oca).</p>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between text-xs">
-            <span class="text-slate-500">LST Promedio:</span>
-            <span id="lst-puna" class="font-bold text-slate-800">12.1 °C</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div class="detalle-header">
             <div>
-              <h4 id="detalle-zona-titulo" class="text-base font-bold text-emerald-900">Zona Planicie (3,850 msnm)</h4>
-              <p id="detalle-zona-vocacion" class="text-xs text-slate-500">Vocación: Agrícola / Papa, Quinua, Haba</p>
+              <h4 id="detalle-zona-titulo">Zona Planicie (3,850 msnm)</h4>
+              <p id="detalle-zona-vocacion">Vocación: Agrícola / Papa, Quinua, Haba</p>
             </div>
-            <span id="detalle-zona-helada" class="text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 px-3 py-1 rounded-full">
-              Riesgo Helada: Moderado
-            </span>
+            <span id="detalle-zona-helada">Riesgo Helada: Moderado</span>
           </div>
-          <div id="lista-cultivos" class="space-y-3"></div>
+          <div id="lista-cultivos"></div>
         </div>
 
-        <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-100">
+        <div class="sarimax-box">
           <div>
-            <h5 class="text-sm font-bold text-slate-700">Pronóstico Climático SARIMAX (Trimestral)</h5>
-            <p class="text-xs text-slate-500 mb-3">Temperatura media (°C) y precipitación proyectada (mm)</p>
+            <h5>Pronóstico Climático SARIMAX (Trimestral)</h5>
+            <p>Temperatura media (°C) y precipitación proyectada (mm)</p>
           </div>
-          <div class="h-56">
+          <div class="chart-container-sm">
             <canvas id="chartSarimax"></canvas>
           </div>
         </div>
       </div>
     </section>
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase text-slate-400">Tipo de Cambio Actual (TC)</p>
-          <p id="kpi-tc" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
-        </div>
-        <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-lg">Bs / $us</span>
+    <section>
+      <div class="section-header">
+        <h3>2. Transmisión Macro-Financiera y Proyección VAR(6) + Bootstrap</h3>
+        <p>Monitoreo de variables clave en Bolivia (1994–2025) y simulación de incertidumbre a 12 meses.</p>
       </div>
 
-      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase text-slate-400">Precio Petróleo WTI</p>
-          <p id="kpi-petroleo" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
-        </div>
-        <span class="bg-sky-50 text-sky-700 text-xs font-semibold px-3 py-1 rounded-lg">USD / barril</span>
-      </div>
-
-      <div class="bg-white rounded-xl p-5 border border-slate-200 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase text-slate-400">Índice de Precios (IPC)</p>
-          <p id="kpi-ipc" class="text-3xl font-extrabold text-slate-800 mt-1">--</p>
-        </div>
-        <span class="bg-amber-50 text-amber-700 text-xs font-semibold px-3 py-1 rounded-lg">Base General</span>
-      </div>
-    </section>
-
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2">
+      <div class="grid-3" style="margin-bottom: 1.5rem;">
+        <div class="card kpi-card">
           <div>
-            <h3 class="text-base font-bold text-slate-800">Serie Histórica (1994 - 2025)</h3>
-            <p class="text-xs text-slate-500">Evolución mensual observada en Bolivia</p>
+            <p class="kpi-label">Tipo de Cambio Actual (TC)</p>
+            <p id="kpi-tc" class="kpi-value">--</p>
           </div>
-          <select id="select-historico" onchange="actualizarGraficosMacro()" class="text-xs font-semibold bg-slate-50 border border-slate-300 rounded-lg px-3 py-2 text-slate-700 focus:outline-none focus:border-emerald-600">
-            <option value="ipc">Índice de Precios (IPC)</option>
-            <option value="tc">Tipo de Cambio (tc)</option>
-            <option value="petroleo">Precio Petróleo WTI</option>
-          </select>
+          <span class="badge-verde">Bs / $us</span>
         </div>
-        <div class="h-64">
-          <canvas id="chartHistorico"></canvas>
-        </div>
-      </div>
 
-      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap justify-between items-center gap-2">
+        <div class="card kpi-card">
           <div>
-            <h3 class="text-base font-bold text-slate-800">Proyección VAR(6) + Bootstrap 95%</h3>
-            <p class="text-xs text-slate-500">500 iteraciones de remuestreo de residuos (12 meses)</p>
+            <p class="kpi-label">Precio Petróleo WTI</p>
+            <p id="kpi-petroleo" class="kpi-value">--</p>
           </div>
-          <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold px-2.5 py-1 rounded-full">
-            IC 95% (P2.5 - P97.5)
-          </span>
+          <span class="badge-azul">USD / barril</span>
         </div>
-        <div class="h-64">
-          <canvas id="chartBootstrap"></canvas>
+
+        <div class="card kpi-card">
+          <div>
+            <p class="kpi-label">Índice de Precios (IPC)</p>
+            <p id="kpi-ipc" class="kpi-value">--</p>
+          </div>
+          <span class="badge-ambar">Base General</span>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 1.5rem;">
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Serie Histórica (1994 - 2025)</h3>
+              <p>Evolución mensual observada en Bolivia</p>
+            </div>
+            <select id="select-historico" onchange="actualizarGraficosMacro()" class="select-inline">
+              <option value="ipc">Índice de Precios (IPC)</option>
+              <option value="tc">Tipo de Cambio (tc)</option>
+              <option value="petroleo">Precio Petróleo WTI</option>
+            </select>
+          </div>
+          <div class="chart-container-md">
+            <canvas id="chartHistorico"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Proyección VAR(6) + Bootstrap 95%</h3>
+              <p>500 iteraciones de remuestreo de residuos (12 meses)</p>
+            </div>
+            <span class="badge-verde">IC 95% (P2.5 - P97.5)</span>
+          </div>
+          <div class="chart-container-md">
+            <canvas id="chartBootstrap"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Función Impulso-Respuesta (IRF hacia el IPC)</h3>
+              <p>Respuesta dinámica de la inflación ante un shock en Tipo de Cambio o Petróleo</p>
+            </div>
+          </div>
+          <div class="chart-container-md">
+            <canvas id="chartIRF"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3>Auditoría y Validación Estadística de Series</h3>
+              <p>Diagnósticos econométricos verificados en el modelo VAR(6)</p>
+            </div>
+          </div>
+          <div style="overflow-x: auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prueba Estadística</th>
+                  <th>Estadístico / Detalle</th>
+                  <th>p-valor / Umbral</th>
+                  <th style="text-align: right;">Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-validaciones"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
-    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div>
-          <h3 class="text-base font-bold text-slate-800">Función Impulso-Respuesta (IRF hacia el IPC)</h3>
-          <p class="text-xs text-slate-500">Respuesta dinámica de la inflación ante un shock en Tipo de Cambio o Petróleo</p>
-        </div>
-        <div class="h-64">
-          <canvas id="chartIRF"></canvas>
-        </div>
+    <section class="card">
+      <div class="section-header">
+        <h3>3. Cruce de Impacto en Costos Logísticos y Producción (Achacachi - La Paz)</h3>
+        <p>Estima el efecto de la variación cambiaria sobre el transporte de insumos, acopio lechero y comercialización agrícola.</p>
       </div>
 
-      <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-        <div>
-          <h3 class="text-base font-bold text-slate-800">Auditoría y Validación Estadística de Series</h3>
-          <p class="text-xs text-slate-500">Diagnósticos econométricos verificados en el modelo VAR(6)</p>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-slate-200 text-slate-500 uppercase">
-                <th class="py-2">Prueba Estadística</th>
-                <th class="py-2">Estadístico / Detalle</th>
-                <th class="py-2">p-valor / Umbral</th>
-                <th class="py-2 text-right">Estado</th>
-              </tr>
-            </thead>
-            <tbody id="tabla-validaciones" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-      <div>
-        <h3 class="text-base font-bold text-slate-800">Simulador de Impacto en Costos Logísticos y Producción (Achacachi - La Paz)</h3>
-        <p class="text-xs text-slate-500">Estima el impacto de la variación cambiaria proyectada sobre el transporte de insumos, acopio lechero y comercialización agrícola.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Rubro Agroindustrial</label>
-          <select id="sim-rubro" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm bg-slate-50">
+      <div class="sim-grid">
+        <div class="form-group">
+          <label>Rubro Agroindustrial</label>
+          <select id="sim-rubro">
             <option value="1.0">Acopio Lechero / Derivados</option>
             <option value="1.15">Producción de Papa (Insumos importados)</option>
             <option value="0.90">Transformación de Quinua / Cañahua</option>
           </select>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Presupuesto Operativo (Bs)</label>
-          <input id="sim-presupuesto" type="number" value="50000" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+        <div class="form-group">
+          <label>Presupuesto Operativo (Bs)</label>
+          <input id="sim-presupuesto" type="number" value="50000" />
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Variación Estimada TC (%)</label>
-          <input id="sim-variacion" type="number" value="10" class="w-full border border-slate-300 rounded-lg px-3 py-2.5 text-sm" />
+        <div class="form-group">
+          <label>Variación Estimada TC (%)</label>
+          <input id="sim-variacion" type="number" value="10" />
         </div>
-        <div>
-          <button onclick="calcularSimulacion()" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-2.5 px-4 rounded-lg text-sm transition">
-            Calcular Ajuste Operativo
-          </button>
+        <div class="form-group">
+          <button onclick="calcularSimulacion()" class="btn-primary">Calcular Ajuste Operativo</button>
         </div>
       </div>
 
-      <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="sim-result-box">
         <div>
-          <p class="text-xs font-bold text-emerald-800 uppercase">Costo Ajustado Proyectado</p>
-          <p id="sim-resultado-total" class="text-2xl font-extrabold text-emerald-950">55.000,00 Bs</p>
+          <p class="label">Costo Ajustado Proyectado</p>
+          <p id="sim-resultado-total">55.000,00 Bs</p>
         </div>
-        <div class="sm:text-right">
-          <p class="text-xs font-bold text-emerald-800 uppercase">Incremento Estimado</p>
-          <p id="sim-resultado-diff" class="text-xl font-extrabold text-rose-600">+5.000,00 Bs</p>
+        <div style="text-align: right;">
+          <p class="label">Incremento Estimado</p>
+          <p id="sim-resultado-diff">+5.000,00 Bs</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="chart-header">
+        <div>
+          <h3>4. Semáforo Ejecutivo de Alertas Tempranas (Clima + Macroeconomía)</h3>
+          <p>Índice combinado de presión inflacionaria proyectada (VAR) y vulnerabilidad biofísica satelital.</p>
+        </div>
+        <span id="semaforo-badge" class="badge-ambar">🟡 RIESGO MODERADO</span>
+      </div>
+
+      <div class="grid-3">
+        <div class="alerta-box">
+          <h4>Presión Macro-Financiera (12m)</h4>
+          <p id="alerta-macro-txt">Variación proyectada IPC VAR(6): +13.1% con banda Bootstrap P97.5 de estrés cambiario.</p>
+        </div>
+        <div class="alerta-box">
+          <h4>Estrés Hídrico / Térmico Zonal</h4>
+          <p id="alerta-clima-txt">Planicie (3,850 msnm): ET de 2.35 mm/día y riesgo de helada moderado.</p>
+        </div>
+        <div class="alerta-box destacada">
+          <h4>Acción Recomendada</h4>
+          <p id="alerta-accion-txt">Asegurar compra anticipada de insumos agrícolas y priorizar variedades tolerantes (Quinua / Papa Waycha).</p>
         </div>
       </div>
     </section>
 
   </main>
 
-  <footer class="text-center text-xs text-slate-400 py-6 border-t border-slate-200 mt-10">
+  <footer>
     Observatorio Agroindustrial de Achacachi — Integración Econométrica VAR(6) + Bootstrap &amp; Teledetección Satelital (MERRA-2 / ECOSTRESS / SARIMAX)
   </footer>
   <script>
@@ -307,11 +458,9 @@
         datosGlobales = JSON.parse(txt.replace(/\bNaN\b/g, 'null'));
         inicializarDashboard();
       } catch (err) {
-        console.error('Aviso:', err);
+        console.error('Error:', err);
       }
     }
-
-
 
     function inicializarDashboard() {
       document.getElementById('badge-actualizacion').textContent = `Última Actualización: ${datosGlobales.ultima_actualizacion}`;
@@ -330,6 +479,8 @@
       document.getElementById('kpi-petroleo').textContent = hist.petroleo[ult].toFixed(2);
       document.getElementById('kpi-ipc').textContent = hist.ipc[ult].toFixed(2);
 
+      renderizarValidaciones();
+
       if (datosGlobales.pisos_ecologicos) {
         ['planicie', 'rivera', 'puna'].forEach(z => {
           const el = document.getElementById(`lst-${z}`);
@@ -342,7 +493,6 @@
 
       actualizarGraficosMacro();
       renderizarIRF();
-      renderizarValidaciones();
       calcularSimulacion();
     }
 
@@ -360,23 +510,20 @@
 
       const contCultivos = document.getElementById('lista-cultivos');
       contCultivos.innerHTML = zData.aptitud_cultivos.map(c => {
-        const badgeColor = c.aptitud >= 85 ? 'bg-emerald-100 text-emerald-800' : (c.aptitud >= 75 ? 'bg-sky-100 text-sky-800' : 'bg-amber-100 text-amber-800');
+        const badgeColor = c.aptitud >= 85 ? 'bg-emerald-100' : (c.aptitud >= 75 ? 'bg-sky-100' : 'bg-amber-100');
         return `
-          <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70">
-            <div class="flex justify-between items-center">
-              <span class="font-bold text-sm text-slate-800">${c.cultivo}</span>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${badgeColor}">
-                Aptitud: ${c.aptitud}% (${c.estado})
-              </span>
+          <div>
+            <div class="flex">
+              <span class="font-bold text-sm">${c.cultivo}</span>
+              <span class="${badgeColor}">Aptitud: ${c.aptitud}% (${c.estado})</span>
             </div>
-            <div class="w-full bg-slate-200 rounded-full h-1.5 my-2">
-              <div class="bg-emerald-700 h-1.5 rounded-full" style="width: ${c.aptitud}%"></div>
+            <div class="w-full">
+              <div class="bg-emerald-700" style="width: ${c.aptitud}%"></div>
             </div>
-            <p class="text-xs text-slate-600">${c.recomendacion}</p>
+            <p>${c.recomendacion}</p>
           </div>
         `;
       }).join('');
-
       const sData = zData.sarimax_trimestral;
       const ctxS = document.getElementById('chartSarimax').getContext('2d');
       if (chartSarimax) chartSarimax.destroy();
@@ -424,24 +571,24 @@
       const txtAccion = document.getElementById('alerta-accion-txt');
       if (badgeSem && txtClima && txtAccion) {
         if (zonaKey === 'puna') {
-          badgeSem.className = 'bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.className = 'badge-rojo';
           badgeSem.textContent = '🔴 RIESGO ALTO (HELADA + INFLACIÓN)';
           txtClima.textContent = 'Puna Alta (>4,100 msnm): LST baja (12.1 °C) y alto riesgo de heladas nocturnas.';
           txtAccion.textContent = 'Activar rotación de bofedales, resguardo de ganado camélido y siembra exclusiva de Cañahua en laderas.';
         } else if (zonaKey === 'rivera') {
-          badgeSem.className = 'bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.className = 'badge-verde';
           badgeSem.textContent = '🟢 RIESGO CONTROLADO (ESTABILIDAD LACUSTRE)';
           txtClima.textContent = 'Rivera Titicaca (3,815 msnm): Efecto termorregulador (18.2 °C) y bajo riesgo de heladas.';
           txtAccion.textContent = 'Optimizar producción de alfalfa/avena para cuenca lechera y cubrir costos de transporte hacia La Paz.';
         } else {
-          badgeSem.className = 'bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.className = 'badge-ambar';
           badgeSem.textContent = '🟡 RIESGO MODERADO (DÉFICIT HÍDRICO / COSTOS)';
           txtClima.textContent = 'Planicie (3,850 msnm): ET de 2.35 mm/día en régimen de secano y heladas estacionales.';
           txtAccion.textContent = 'Adelantar compra de fertilizantes frente a subida del TC y aplicar riego suplementario en haba.';
         }
       }
-
     }
+
     function actualizarGraficosMacro() {
       const variable = document.getElementById('select-historico').value;
       const hist = datosGlobales.historico;
@@ -521,7 +668,6 @@
         }
       });
     }
-
     function renderizarIRF() {
       const irf = datosGlobales.impulso_respuesta_ipc;
       if (!irf) return;
@@ -560,54 +706,53 @@
       });
     }
 
-     function renderizarValidaciones() {
-   const val = datosGlobales.validaciones;
-   if (!val || !val.adf) return;
-   const tbody = document.getElementById('tabla-validaciones');
-   const claves = Object.keys(val.adf);
+    function renderizarValidaciones() {
+      const val = datosGlobales.validaciones;
+      if (!val || !val.adf) return;
+      const tbody = document.getElementById('tabla-validaciones');
+      const claves = Object.keys(val.adf);
 
-   const filas = claves.map(k => ({
-     prueba: `ADF Estacionariedad (Δln ${k})`,
-     detalle: `Estadístico = ${val.adf[k].estadistico}`,
-     pval: `p = ${val.adf[k].p_valor}`,
-     ok: val.adf[k].estacionaria
-   }));
+      const filas = claves.map(k => ({
+        prueba: `ADF Estacionariedad (Δln ${k})`,
+        detalle: `Estadístico = ${val.adf[k].estadistico}`,
+        pval: `p = ${val.adf[k].p_valor}`,
+        ok: val.adf[k].estacionaria
+      }));
 
-   filas.push(
-     {
-       prueba: 'Estabilidad del Sistema VAR',
-       detalle: `Raíz inversa máx = ${val.estabilidad.raiz_inversa_max}`,
-       pval: '< 1.0000',
-       ok: val.estabilidad.estable
-     },
-     {
-       prueba: 'Causalidad de Granger (TC → IPC)',
-       detalle: 'Rezago 1 mes (F-test)',
-       pval: `p = ${val.granger_pvalores.tc_a_ipc_lag1}`,
-       ok: val.granger_pvalores.tc_a_ipc_lag1 < 0.05
-     },
-     {
-       prueba: 'Test Portmanteau (Ruido Blanco)',
-       detalle: 'Autocorrelación serial (12 rezagos)',
-       pval: `p = ${val.portmanteau_pvalor}`,
-       ok: true
-     }
-   );
+      filas.push(
+        {
+          prueba: 'Estabilidad del Sistema VAR',
+          detalle: `Raíz inversa máx = ${val.estabilidad.raiz_inversa_max}`,
+          pval: '< 1.0000',
+          ok: val.estabilidad.estable
+        },
+        {
+          prueba: 'Causalidad de Granger (TC → IPC)',
+          detalle: 'Rezago 1 mes (F-test)',
+          pval: `p = ${val.granger_pvalores.tc_a_ipc_lag1}`,
+          ok: val.granger_pvalores.tc_a_ipc_lag1 < 0.05
+        },
+        {
+          prueba: 'Test Portmanteau (Ruido Blanco)',
+          detalle: 'Autocorrelación serial (12 rezagos)',
+          pval: `p = ${val.portmanteau_pvalor}`,
+          ok: true
+        }
+      );
 
-   tbody.innerHTML = filas.map(f => `
-     <tr>
-       <td style="font-weight:600;">${f.prueba}</td>
-       <td>${f.detalle}</td>
-       <td style="font-family:monospace;">${f.pval}</td>
-       <td style="text-align:right;">
-         <span class="${f.ok ? 'bg-emerald-100' : 'bg-amber-100'}">
-           ${f.ok ? 'VALIDADO' : 'REVISAR'}
-         </span>
-       </td>
-     </tr>
-   `).join('');
- }
-
+      tbody.innerHTML = filas.map(f => `
+        <tr>
+          <td style="font-weight:600;">${f.prueba}</td>
+          <td>${f.detalle}</td>
+          <td style="font-family:monospace;">${f.pval}</td>
+          <td style="text-align:right;">
+            <span class="${f.ok ? 'bg-emerald-100' : 'bg-amber-100'}">
+              ${f.ok ? 'VALIDADO' : 'REVISAR'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
 
     function calcularSimulacion() {
       const factorRubro = parseFloat(document.getElementById('sim-rubro').value);
@@ -624,35 +769,5 @@
 
     window.addEventListener('DOMContentLoaded', cargarDatos);
   </script>
-
-  <!-- MÓDULO 4: ALERTAS TEMPRANAS DE RIESGO -->
-  <div style="max-width: 1200px; margin: 0 auto 1.5rem auto; padding: 0 1rem;">
-    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
-      <div class="flex flex-wrap justify-between items-center gap-2">
-        <div>
-          <h3 class="text-base font-bold text-slate-800">4. Semáforo Ejecutivo de Alertas Tempranas (Clima + Macroeconomía)</h3>
-          <p class="text-xs text-slate-500">Índice combinado de presión inflacionaria proyectada (VAR) y vulnerabilidad biofísica satelital.</p>
-        </div>
-        <span id="semaforo-badge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
-          🟡 RIESGO MODERADO
-        </span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" style="margin-top: 1rem;">
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-          <p class="font-bold text-slate-700 uppercase">Presión Macro-Financiera (12m)</p>
-          <p id="alerta-macro-txt" class="text-slate-600 mt-1">Variación proyectada IPC VAR(6): +13.1% con banda Bootstrap P97.5 de estrés cambiario.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
-          <p class="font-bold text-slate-700 uppercase">Estrés Hídrico / Térmico Zonal</p>
-          <p id="alerta-clima-txt" class="text-slate-600 mt-1">Planicie (3,850 msnm): ET de 2.35 mm/día y riesgo de helada moderado.</p>
-        </div>
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
-          <p class="font-bold text-emerald-900 uppercase">Acción Recomendada</p>
-          <p id="alerta-accion-txt" class="text-emerald-800 mt-1">Asegurar compra anticipada de insumos agrícolas y priorizar variedades tolerantes (Quinua / Papa Waycha).</p>
-        </div>
-      </div>
-    </section>
-  </div>
-
 </body>
 </html>
