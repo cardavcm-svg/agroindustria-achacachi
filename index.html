@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Observatorio Agroindustrial | Achacachi</title>
-  <script src="https://cloudflare.com"></script>
+  <script src="https://jsdelivr.net"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: system-ui, -apple-system, sans-serif; background: #f1f5f9; color: #1e293b; line-height: 1.5; }
@@ -537,63 +537,54 @@
       });
     }
 
-    function renderizarValidaciones() {
-      const val = datosGlobales.validaciones;
-      if (!val) return;
-      const tbody = document.getElementById('tabla-validaciones');
+     function renderizarValidaciones() {
+   const val = datosGlobales.validaciones;
+   if (!val || !val.adf) return;
+   const tbody = document.getElementById('tabla-validaciones');
+   const claves = Object.keys(val.adf);
 
-      const filas = [
-        {
-          prueba: 'ADF Estacionariedad (Δln TC)',
-          detalle: `Estadístico = ${val.adf['tc'].estadistico}`,
-          pval: `p = ${val.adf['tc'].p_valor}`,
-          ok: val.adf['tc'].estacionaria
-        },
-        {
-          prueba: 'ADF Estacionariedad (Δln Petróleo)',
-          detalle: `Estadístico = ${val.adf['precio del petroleo'].estadistico}`,
-          pval: `p = ${val.adf['precio del petroleo'].p_valor}`,
-          ok: val.adf['precio del petroleo'].estacionaria
-        },
-        {
-          prueba: 'ADF Estacionariedad (Δln IPC)',
-          detalle: `Estadístico = ${val.adf['IPC'].estadistico}`,
-          pval: `p = ${val.adf['IPC'].p_valor}`,
-          ok: val.adf['IPC'].estacionaria
-        },
-        {
-          prueba: 'Estabilidad del Sistema VAR(6)',
-          detalle: `Raíz inversa máx = ${val.estabilidad.raiz_inversa_max}`,
-          pval: '< 1.0000',
-          ok: val.estabilidad.estable
-        },
-        {
-          prueba: 'Causalidad de Granger (TC → IPC)',
-          detalle: 'Rezago 1 mes (F-test)',
-          pval: `p = ${val.granger_pvalores.tc_a_ipc_lag1}`,
-          ok: val.granger_pvalores.tc_a_ipc_lag1 < 0.05
-        },
-        {
-          prueba: 'Test Portmanteau (Ruido Blanco)',
-          detalle: 'Autocorrelación serial (12 rezagos)',
-          pval: `p = ${val.portmanteau_pvalor}`,
-          ok: true
-        }
-      ];
+   const filas = claves.map(k => ({
+     prueba: `ADF Estacionariedad (Δln ${k})`,
+     detalle: `Estadístico = ${val.adf[k].estadistico}`,
+     pval: `p = ${val.adf[k].p_valor}`,
+     ok: val.adf[k].estacionaria
+   }));
 
-      tbody.innerHTML = filas.map(f => `
-        <tr>
-          <td class="py-2.5 font-semibold text-slate-700">${f.prueba}</td>
-          <td class="py-2.5 text-slate-600">${f.detalle}</td>
-          <td class="py-2.5 font-mono text-slate-600">${f.pval}</td>
-          <td class="py-2.5 text-right">
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${f.ok ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
-              ${f.ok ? 'VALIDADO' : 'REVISAR'}
-            </span>
-          </td>
-        </tr>
-      `).join('');
-    }
+   filas.push(
+     {
+       prueba: 'Estabilidad del Sistema VAR',
+       detalle: `Raíz inversa máx = ${val.estabilidad.raiz_inversa_max}`,
+       pval: '< 1.0000',
+       ok: val.estabilidad.estable
+     },
+     {
+       prueba: 'Causalidad de Granger (TC → IPC)',
+       detalle: 'Rezago 1 mes (F-test)',
+       pval: `p = ${val.granger_pvalores.tc_a_ipc_lag1}`,
+       ok: val.granger_pvalores.tc_a_ipc_lag1 < 0.05
+     },
+     {
+       prueba: 'Test Portmanteau (Ruido Blanco)',
+       detalle: 'Autocorrelación serial (12 rezagos)',
+       pval: `p = ${val.portmanteau_pvalor}`,
+       ok: true
+     }
+   );
+
+   tbody.innerHTML = filas.map(f => `
+     <tr>
+       <td style="font-weight:600;">${f.prueba}</td>
+       <td>${f.detalle}</td>
+       <td style="font-family:monospace;">${f.pval}</td>
+       <td style="text-align:right;">
+         <span class="${f.ok ? 'bg-emerald-100' : 'bg-amber-100'}">
+           ${f.ok ? 'VALIDADO' : 'REVISAR'}
+         </span>
+       </td>
+     </tr>
+   `).join('');
+ }
+
 
     function calcularSimulacion() {
       const factorRubro = parseFloat(document.getElementById('sim-rubro').value);
