@@ -418,6 +418,29 @@
           }
         }
       });
+
+      const badgeSem = document.getElementById('semaforo-badge');
+      const txtClima = document.getElementById('alerta-clima-txt');
+      const txtAccion = document.getElementById('alerta-accion-txt');
+      if (badgeSem && txtClima && txtAccion) {
+        if (zonaKey === 'puna') {
+          badgeSem.className = 'bg-rose-100 text-rose-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.textContent = '🔴 RIESGO ALTO (HELADA + INFLACIÓN)';
+          txtClima.textContent = 'Puna Alta (>4,100 msnm): LST baja (12.1 °C) y alto riesgo de heladas nocturnas.';
+          txtAccion.textContent = 'Activar rotación de bofedales, resguardo de ganado camélido y siembra exclusiva de Cañahua en laderas.';
+        } else if (zonaKey === 'rivera') {
+          badgeSem.className = 'bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.textContent = '🟢 RIESGO CONTROLADO (ESTABILIDAD LACUSTRE)';
+          txtClima.textContent = 'Rivera Titicaca (3,815 msnm): Efecto termorregulador (18.2 °C) y bajo riesgo de heladas.';
+          txtAccion.textContent = 'Optimizar producción de alfalfa/avena para cuenca lechera y cubrir costos de transporte hacia La Paz.';
+        } else {
+          badgeSem.className = 'bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full';
+          badgeSem.textContent = '🟡 RIESGO MODERADO (DÉFICIT HÍDRICO / COSTOS)';
+          txtClima.textContent = 'Planicie (3,850 msnm): ET de 2.35 mm/día en régimen de secano y heladas estacionales.';
+          txtAccion.textContent = 'Adelantar compra de fertilizantes frente a subida del TC y aplicar riego suplementario en haba.';
+        }
+      }
+
     }
     function actualizarGraficosMacro() {
       const variable = document.getElementById('select-historico').value;
@@ -601,5 +624,35 @@
 
     window.addEventListener('DOMContentLoaded', cargarDatos);
   </script>
+
+  <!-- MÓDULO 4: ALERTAS TEMPRANAS DE RIESGO -->
+  <div style="max-width: 1200px; margin: 0 auto 1.5rem auto; padding: 0 1rem;">
+    <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+      <div class="flex flex-wrap justify-between items-center gap-2">
+        <div>
+          <h3 class="text-base font-bold text-slate-800">4. Semáforo Ejecutivo de Alertas Tempranas (Clima + Macroeconomía)</h3>
+          <p class="text-xs text-slate-500">Índice combinado de presión inflacionaria proyectada (VAR) y vulnerabilidad biofísica satelital.</p>
+        </div>
+        <span id="semaforo-badge" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full">
+          🟡 RIESGO MODERADO
+        </span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs" style="margin-top: 1rem;">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <p class="font-bold text-slate-700 uppercase">Presión Macro-Financiera (12m)</p>
+          <p id="alerta-macro-txt" class="text-slate-600 mt-1">Variación proyectada IPC VAR(6): +13.1% con banda Bootstrap P97.5 de estrés cambiario.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-100">
+          <p class="font-bold text-slate-700 uppercase">Estrés Hídrico / Térmico Zonal</p>
+          <p id="alerta-clima-txt" class="text-slate-600 mt-1">Planicie (3,850 msnm): ET de 2.35 mm/día y riesgo de helada moderado.</p>
+        </div>
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="font-bold text-emerald-900 uppercase">Acción Recomendada</p>
+          <p id="alerta-accion-txt" class="text-emerald-800 mt-1">Asegurar compra anticipada de insumos agrícolas y priorizar variedades tolerantes (Quinua / Papa Waycha).</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
 </body>
 </html>
